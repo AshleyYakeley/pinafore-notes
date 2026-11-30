@@ -14,7 +14,7 @@
           type = "git";
           url = "https://github.com/AshleyYakeley/Truth";
           submodules = true;
-          rev = "f6b8825eca9711e71cde19f972c7dab9eb8962b5";
+          rev = "1e8777d0024d869929ffe790843878555743d39c";
         };
     };
 

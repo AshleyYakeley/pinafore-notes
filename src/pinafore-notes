@@ -68,9 +68,11 @@ let {
                     Just "note" => outputLn.Env path;
                     _ => launchDefaultForUri.AppInfo.GIO uri;
                 };
+            styleSheet: Maybe CSSText =
+                Just $ Mk.CSSText !{textResource.Pinafore "style.css"};
             pure $
                 notebook unknown.WholeModel [
-                    (label ap{"View"}, webView.WebKit {onLinkClicked = onLinkClicked} htmlRef),
+                    (label ap{"View"}, webView.WebKit {onLinkClicked = onLinkClicked;styleSheet = styleSheet;} htmlRef),
                     (label ap{"Edit"}, editPanel)
                 ];
         };
@@ -154,6 +156,7 @@ imply {
     ?undoHandler = undoHandler;
     ?gtk = gtk;
 } do {
+    onStop (get world) $ world := !{hash.OpenEntity @World} "world";
     pane <- present.SetPresentation itemsPresentation;
     _ <- paneWindow.Pane pane;
     pure ();

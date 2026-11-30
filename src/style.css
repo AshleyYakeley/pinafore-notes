@@ -1,0 +1,74 @@
+/* rendered note: tighten leading, colour emoji */
+body {
+    font-family: "Open Sans", "Helvetica", "Arial", sans-serif, "Noto Color Emoji";
+    font-size: 9pt;
+    line-height: 150%;
+    max-width: unset;
+}
+
+/* paragraphs: tighten */
+p, table, ol, ul {
+    margin-top: 0;
+    margin-bottom: 0.7em;
+}
+
+/* headings: tighten */
+h1, h2, h3, h4, h5, h6 {
+    margin-top: 0.7em;
+    margin-bottom: 0; /* get closer to following paragraph */
+}
+
+/* links: don't underline */
+a {
+    text-decoration-line: unset;
+}
+
+/* internal links: hide "J" icon */
+a[data-resource-id] span.resource-icon.fa-joplin {
+    display: none;
+}
+
+/* internal links: distinguish with different shade of blue */
+a[data-resource-id] {
+    color: darkblue;
+}
+
+/* lists: tighten */
+ul ul, ul ol, ol ul, ol ol {
+    margin-top: 0;
+    margin-bottom: 0;
+}
+li {
+    margin-bottom: 0;
+}
+
+/* unset style thing */
+strong {
+    color: unset;
+}
+
+/* tables: tight and minimalist */
+table {
+    border: none;
+}
+
+caption{
+    text-align: unset;
+}
+
+table td, table th {
+    font-family: unset;
+    font-size: unset;
+    text-align: unset;
+    vertical-align: unset;
+    border: none;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+}
+
+td {
+    border-left-color: #F7F7F7;
+    border-right-color: #F7F7F7;
+}

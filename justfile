@@ -16,3 +16,7 @@ check: format
 
 run:
     nix {{nixopts}} run
+
+import:
+    rm -rf local/mystore
+    nix run .#import-joplin -- local/2026-11-14.jex
