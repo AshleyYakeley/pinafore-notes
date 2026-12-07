@@ -15,76 +15,87 @@ let {
             contents = getContents item;
         };
 
-    notePane: Note -> Pane =
-        stdPane $
-        fn note =>
-        with Widget
-        withContext $ fn context =>
-        exec $
-        do {
-            noteContent: WholeModel CommonMarkText =
-                debounceUpdates.WholeModel (Seconds 0.2) $
-                content.Note !$ ap{note};
-            textModel: TextModel =
-                fromWhole.TextModel $ asText.CommonMarkText !$ noteContent;
-            htmlErr: Showable -> HTMLText =
-                fn err => with HTMLText tag "em" $ plain "error: " <> plain (show err);
-            catchShowErr: Action a -> Action (a | WholeModel +HTMLText) =
-                fn action =>
-                catch action $
-                fn exc =>
-                pure $
-                pure.WholeModel $
-                htmlErr exc;
-            mkModel: Text -> Action (WholeModel HTMLText) =
-                fn text =>
-                with Pinafore. catchShowErr $
-                do {
-                    ramodel <- run.Interpreter !{this.Context} $ do.Interpreter {
-                        media <- interpret.Scope "import \"media\"";
-                        apply.Scope media $ do.Interpreter {
-                            val <- interpret.Value text;
-                            unify.Value !{this.Scope} @(Action (WholeModel HTMLText)) val;
-                        }
+    let rec {
+        notePane: Note -> Pane =
+            stdPane $
+            fn note =>
+            with Widget
+            withContext $ fn context =>
+            exec $
+            do {
+                noteContent: WholeModel CommonMarkText =
+                    debounceUpdates.WholeModel (Seconds 0.2) $
+                    content.Note !$ ap{note};
+                textModel: TextModel =
+                    fromWhole.TextModel $ asText.CommonMarkText !$ noteContent;
+                htmlErr: Showable -> HTMLText =
+                    fn err => with HTMLText tag "em" $ plain "error: " <> plain (show err);
+                catchShowErr: Action a -> Action (a | WholeModel +HTMLText) =
+                    fn action =>
+                    catch action $
+                    fn exc =>
+                    pure $
+                    pure.WholeModel $
+                    htmlErr exc;
+                mkModel: Text -> Action (WholeModel HTMLText) =
+                    fn text =>
+                    with Pinafore. catchShowErr $
+                    do {
+                        ramodel <- run.Interpreter !{this.Context} $ do.Interpreter {
+                            media <- interpret.Scope "import \"media\"";
+                            apply.Scope media $ do.Interpreter {
+                                val <- interpret.Value text;
+                                unify.Value !{this.Scope} @(Action (WholeModel HTMLText)) val;
+                            }
+                        };
+                        amodel <- ramodel;
+                        model <- amodel;
+                        pure model;
                     };
-                    amodel <- ramodel;
-                    model <- amodel;
-                    pure model;
-                };
-            htmlRefRef <-
-                runEachHere.WholeModel $
-                ap{catchShowErr $ toHTMLModel.CommonMarkText mkModel %noteContent};
-            htmlRef =
-                dynamic.WholeModel htmlRefRef;
-            copyLinkButton: Widget =
-                button.Widget ap{"Copy Link"} $ ap{clipboard context := anchor.Entity note};
-            editPanel: Widget =
-                vertical [
-                    horizontal [grow.Layout $ textEntry $ nameOf !$ ap{note}, copyLinkButton],
-                    grow.Layout $ scrolled $ textView textModel
-                ];
-            onLinkClicked: URI -> Maybe (Action Unit) =
-                fn uri@Mk.URI => Just $ scheme >- fn {
-                    Just "note" => outputLn.Env path;
-                    _ => launchDefaultForUri.AppInfo.GIO uri;
-                };
-            styleSheet: Maybe CSSText =
-                Just $ Mk.CSSText !{textResource.Pinafore "style.css"};
-            pure $
-                notebook unknown.WholeModel [
-                    (label ap{"View"}, webView.WebKit {onLinkClicked = onLinkClicked;styleSheet = styleSheet;} htmlRef),
-                    (label ap{"Edit"}, editPanel)
-                ];
-        };
+                htmlRefRef <-
+                    runEachHere.WholeModel $
+                    ap{catchShowErr $ toHTMLModel.CommonMarkText mkModel %noteContent};
+                htmlRef =
+                    dynamic.WholeModel htmlRefRef;
+                copyLinkButton: Widget =
+                    button.Widget ap{"Copy Link"} $ ap{clipboard context := "note:" <>.Text (encode asHexText.Blob $ encode asBlob.Entity note)};
+                editPanel: Widget =
+                    vertical [
+                        horizontal [grow.Layout $ textEntry $ nameOf !$ ap{note}, copyLinkButton],
+                        grow.Layout $ scrolled $ textView textModel
+                    ];
+                onLinkClicked: URI -> Maybe (Action Unit) =
+                    fn uri@Mk.URI => Just $ scheme >- fn {
+                        Just "note" => onStop (do {
+                            entityBlob <- orStop $ decode asHexText.Blob path;
+                            entity <- orStop $ decode asBlob.Entity entityBlob;
+                            item <- lookup.FiniteSetModel entity all.Item;
+                            itemWindow item;
+                            pure ();
+                        }) (outputLn.Env $ "missing note: " <>.Text path);
+                        _ => launchDefaultForUri.AppInfo.GIO uri;
+                    };
+                styleSheet: Maybe CSSText =
+                    Just $ Mk.CSSText !{textResource.Pinafore "style.css"};
+                pure $
+                    notebook unknown.WholeModel [
+                        (label ap{"View"}, webView.WebKit {onLinkClicked = onLinkClicked;styleSheet = styleSheet;} htmlRef),
+                        (label ap{"Edit"}, editPanel)
+                    ];
+            };
 
-    unknownPane: Item -> Pane =
-        stdPane $ fn item => blank.Widget;
+        unknownPane: Item -> Pane =
+            stdPane $ fn item => blank.Widget;
 
-    itemPane: Item -> Pane =
-        fn {
-            note :? Note => notePane note;
-            item => unknownPane item;
-        };
+        itemPane: Item -> Pane =
+            fn {
+                note :? Note => notePane note;
+                item => unknownPane item;
+            };
+
+        itemWindow: Item -> Action Window =
+            fn item => paneWindow.Pane $ itemPane item;
+    };
 
     datatype Column -p {
         Mk {
