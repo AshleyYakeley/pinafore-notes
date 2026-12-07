@@ -683,17 +683,17 @@
         ]
       },
       "locked": {
-        "lastModified": 1796023060,
-        "narHash": "sha256-13vbcfjdeWGJCVGqb+5WvmH/RCz1MmhDFdOyKxo6UDM=",
+        "lastModified": 1796627765,
+        "narHash": "sha256-No1EO28X2BcMksHq/tJgpPMpCNAx9ecGzM3TgyL1wI8=",
         "ref": "refs/heads/master",
-        "rev": "1e8777d0024d869929ffe790843878555743d39c",
-        "revCount": 3115,
+        "rev": "03ccf4852c5fd8203ac09b458c7056e5326a2f87",
+        "revCount": 3119,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/AshleyYakeley/Truth"
       },
       "original": {
-        "rev": "1e8777d0024d869929ffe790843878555743d39c",
+        "rev": "03ccf4852c5fd8203ac09b458c7056e5326a2f87",
         "submodules": true,
         "type": "git",
         "url": "https://github.com/AshleyYakeley/Truth"

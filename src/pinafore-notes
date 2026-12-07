@@ -65,7 +65,7 @@ let {
                         grow.Layout $ scrolled $ textView textModel
                     ];
                 onLinkClicked: URI -> Maybe (Action Unit) =
-                    fn uri@Mk.URI => Just $ scheme >- fn {
+                    fn uri@Mk.URI{*} => Just $ scheme >- fn {
                         Just "note" => onStop (do {
                             entityBlob <- orStop $ decode asHexText.Blob path;
                             entity <- orStop $ decode asBlob.Entity entityBlob;
@@ -121,12 +121,12 @@ let {
     };
 
     subtype TableSetWidget (a,+Entity) <: SetWidget (a,-Entity) =
-        fn Mk.TableSetWidget => Mk.SetWidget $
+        fn Mk.TableSetWidget{*} => Mk.SetWidget $
             fn mSelectionModel =>
                 exec.Widget.GTK $
                 do {
                     itemList <- getList.FiniteSetModel order itemSet;
-                    columnPairs = map.List (fn Mk.Column => (name,contents)) columns;
+                    columnPairs = map.List (fn Mk.Column{*} => (name,contents)) columns;
                     pure $ listTable.Widget.GTK. columnPairs itemList (fn item => paneWindow.Pane $ itemPane item) mSelectionModel;
                 };
 
@@ -134,7 +134,7 @@ let {
         Mk.Command {
             name = "New Note";
             defaultKeyBinding = Just "Ctrl+K";
-            action = fn (ctxt,Mk.SetContext) =>
+            action = fn (ctxt,Mk.SetContext{addItem}) =>
                 do {
                     note <- newNote;
                     addItem note;
@@ -159,7 +159,7 @@ let {
                 }
                 : SetWidget Item;
         };
-} run.Context $ fn Mk.Context =>
+} run.Context $ fn Mk.Context{*} =>
 openLocal.Store {path = Just "local/mystore"} >>=
 fn mystore =>
 imply {
