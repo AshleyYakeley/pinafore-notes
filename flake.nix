@@ -14,7 +14,7 @@
           type = "git";
           url = "https://github.com/AshleyYakeley/Truth";
           submodules = true;
-          rev = "03ccf4852c5fd8203ac09b458c7056e5326a2f87";
+          rev = "ca74f7796d73484c5611cc0d0560a34757c540b5";
         };
     };
 
@@ -45,7 +45,7 @@
             name = "pinafore-notes";
             runtimeInputs = [ pinaforePackage ];
             text = ''
-              pinafore1 -I ${src} ${src}/pinafore-notes "$@"
+              ${pinaforePackage}/bin/pinafore1 -I ${src} ${src}/pinafore-notes "$@"
             '';
           })
 
@@ -53,7 +53,7 @@
             name = "import-joplin";
             runtimeInputs = [ pinaforePackage ];
             text = ''
-              pinafore1 -I ${src} ${src}/import-joplin "$@"
+              ${pinaforePackage}/bin/pinafore1 -I ${src} ${src}/import-joplin "$@"
             '';
           })
         ];
