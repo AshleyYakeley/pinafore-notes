@@ -1,4 +1,4 @@
 let {
-    entitytype World;
+    entitytype sealed World;
     world = !{cell.Store @World !"world.pinafore-notes"} ?store;
 }

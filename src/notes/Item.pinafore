@@ -1,8 +1,8 @@
 import "notes/World";
 namespace Item {
     let {
-        entitytype Type;
-        entitytype Value;
+        entitytype sealed Type;
+        entitytype sealed Value;
 
         datatype storable Item. {
             Mk Type Value !"Item.pinafore-notes";
