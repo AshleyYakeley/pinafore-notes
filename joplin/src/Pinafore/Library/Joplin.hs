@@ -71,7 +71,7 @@ readRest = StateT $ \s -> Just (s, [])
 
 readID :: M StrictByteString
 readID = do
-    s <- for (zltList 32) $ \_ -> readChar
+    s <- for (zltList @Int 32) $ \_ -> readChar
     lift $ fromStrictHexadecimal s
 
 readResourceName :: M (StrictByteString, Either () String)

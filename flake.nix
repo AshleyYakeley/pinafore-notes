@@ -6,7 +6,7 @@
           type = "github";
           owner = "NixOS";
           repo = "nixpkgs";
-          ref = "nixos-24.11";
+          ref = "nixos-26.05";
         };
 
       pinafore =
@@ -14,7 +14,7 @@
           type = "git";
           url = "https://github.com/AshleyYakeley/Truth";
           submodules = true;
-          rev = "ca74f7796d73484c5611cc0d0560a34757c540b5";
+          rev = "a4cfe8c3a97057462920349fe5f4a23da65a5a86";
         };
     };
 
